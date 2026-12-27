@@ -1,6 +1,6 @@
 # OmniTacTune in simulation: tactile residual RL for peg insertion
 
-**[Project page](https://colinyu1.github.io/omnitactune-site/) · [Paper](https://arxiv.org/abs/2607.03723)**
+**[Project page](https://colinyu1.github.io/omnitactune-site/) · [Paper](https://arxiv.org/abs/2607.03723) · [Trained policies and demonstrations (download)](https://github.com/ColinYu1/omnitactune-sim/releases/tag/v1.0)**
 
 [Kelin Yu](https://colinyu1.github.io/)\*, [Haode Zhang](https://haodezhang.github.io/)\*, [Harish Ravichandar](https://harishravichandar.com/), [Yunhai Han](https://y8han.github.io/), [Ruohan Gao](https://ruohangao.github.io/) (\* equal contribution). CoRL 2026.
 
