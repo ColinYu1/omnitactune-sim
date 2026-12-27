@@ -129,6 +129,26 @@ export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 One GPU is enough. Training the residual uses about 4 GB of GPU memory and took 3 to 3.5 hours on an RTX A4000 or A5000. The
 first run computes signed distance fields for the tactile model and caches them in `~/.cache/omnitactune_sim`.
 
+## Trained policies and demonstrations
+
+The [release](https://github.com/ColinYu1/omnitactune-sim/releases/tag/v1.0) has the base policy, all six residual policies of the table above and
+the 50 demonstrations the base policy was trained on.
+
+```bash
+URL=https://github.com/ColinYu1/omnitactune-sim/releases/download/v1.0
+wget -P checkpoints $URL/base.pt $URL/mlp_30_seed{10,11,12}.pt $URL/mlp_15_seed{10,11,12}.pt        # 110 MB
+wget -P data $URL/demos.h5                                                                          # 111 MB, only to train the base policy
+
+python scripts/evaluate.py --policy checkpoints/mlp_30_seed10.pt
+```
+
+| Success, 500 episodes | seed 10 | seed 11 | seed 12 |
+|---|---|---|---|
+| `mlp_30` | 93.0% | 89.2% | 92.0% |
+| `mlp_15` | 84.0% | 81.4% | 76.8% |
+
+The simulation is not fully deterministic, so expect differences of a few points. With these files you can skip steps 1 and 2 below.
+
 ## Usage
 
 ```bash
