@@ -111,13 +111,8 @@ the hole fast and for being well aligned at every moment.
 
 - **The flow is privileged.** Reference flow, current keypoints and reward use the simulator's peg and hole pose. The paper
   uses a flow generator and a point tracker, which is what a real robot would need.
-- **Continuous progress.** The paper counts the sub-goals reached (ℓ/L) and adds the closeness to the next one. We use the
-  continuous distance to go and add the millimetre term. Reach, grasp and safety rewards are left out, because the peg
-  is already in the hand.
 - **Tactile input** is a marker MLP trained from scratch instead of a pretrained tactile encoder, without contact gate.
 - **Residual.** It accumulates within a chunk, and the limit goes up to 0.30 (0.15 in the paper).
-- **Base policy samples.** The base policy proposes 8 chunks and the critic picks one, and a small penalty keeps the residual
-  near zero where it does not help. Both ideas follow DICE-RL.
 
 ## Installation
 
