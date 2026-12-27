@@ -1,0 +1,4 @@
+# Two-frame MLP tactile encoder, residual limit 0.30 (3 mm per step)
+residual_limit: 0.30
+bc_weight: 0.1
+bc_weight_end: 0.01

@@ -1,0 +1,5 @@
+# Two-frame MLP tactile encoder, residual limit 0.15 (1.5 mm per step)
+# The penalty acts on (residual / limit)^2. Half the limit with a quarter of the weight is the same penalty on the actual residual.
+residual_limit: 0.15
+bc_weight: 0.025
+bc_weight_end: 0.0025
