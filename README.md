@@ -41,20 +41,19 @@ In short, OmniTacTune keeps a visual policy frozen and learns a small **tactile 
 
 The tactile residual raises the success rate by **45 to 72 points** over the frozen base policy (limit 0.30):
 
-| Task | Base policy | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 | Teacher |
-|---|---|---|---|---|---|
-| [Peg insertion](omnitactune/peg/README.md) | diffusion policy | 19.6% | 80.7% (+61.1) | **91.4% (+71.8)** | 99.6% |
-| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40.0% | – | **85.2% (+45.2)** | – |
-| [Charger insertion](omnitactune/charger/README.md) | pi0.5 | 29.0% | 76.8% (+47.8) | **83.0% (+54.0)** | – |
-
-In brackets: gain in percentage points over the base policy alone. The teacher is HydroShear's policy that reads the simulator state and gives the
-peg demonstrations, an upper reference; the charger demonstrations are scripted, there is no teacher policy.
-
-| Time to success | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 | Teacher |
+| Task | Base policy | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 |
 |---|---|---|---|---|
-| Peg, diffusion policy | 5.7 s | 4.2 s | **3.5 s** | 2.0 s |
-| Charger, flow policy | 3.8 s | – | **3.2 s** | – |
-| Charger, pi0.5 | 3.1 s | 3.3 s | **2.9 s** | – |
+| [Peg insertion](omnitactune/peg/README.md) | diffusion policy | 19.6% | 80.7% (+61.1) | **91.4% (+71.8)** |
+| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40.0% | – | **85.2% (+45.2)** |
+| [Charger insertion](omnitactune/charger/README.md) | pi0.5 | 29.0% | 76.8% (+47.8) | **83.0% (+54.0)** |
+
+In brackets: gain in percentage points over the base policy alone.
+
+| Time to success | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 |
+|---|---|---|---|
+| Peg, diffusion policy | 5.7 s | 4.2 s | **3.5 s** |
+| Charger, flow policy | 3.8 s | – | **3.2 s** |
+| Charger, pi0.5 | 3.1 s | 3.3 s | **2.9 s** |
 
 All on start poses that were not used in training, 10 s per episode, last checkpoint after 150k environment steps. With residual: mean over
 three training seeds, five for the flow policy; 500 episodes per seed for the peg, 200 for the charger. The time counts successful episodes only.
