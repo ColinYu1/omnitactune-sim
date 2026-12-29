@@ -10,12 +10,12 @@ import h5py
 import torch
 import torch.nn.functional as F
 
-from omnitactune.base_policy import CAMERAS, HORIZON, IMAGE_SIZE, DiffusionPolicy
+from omnitactune.peg.base_policy import CAMERAS, HORIZON, IMAGE_SIZE, DiffusionPolicy
 from omnitactune.geometry import rot6d_to_matrix
 
 p = argparse.ArgumentParser()
-p.add_argument('--data', default='data/demos.h5')
-p.add_argument('--out', default='checkpoints/base.pt')
+p.add_argument('--data', default='data/peg/demos.h5')
+p.add_argument('--out', default='checkpoints/peg/base.pt')
 p.add_argument('--iters', type=int, default=10000)
 p.add_argument('--schedule_iters', type=int, default=30000, help='length of the cosine learning-rate schedule; training stops at --iters')
 p.add_argument('--batch', type=int, default=32)

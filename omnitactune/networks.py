@@ -5,7 +5,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .base_policy import ACTION_DIM
+ACTION_DIM = 6                                                        # peg insertion; the charger uses 4
 
 MARKER_DIM = 2 * 9 * 7 * 2                                            # two fingers, 9 x 7 markers, (dx, dy)
 LATENT_DIM = 32
@@ -27,17 +27,17 @@ class TactileEncoder(nn.Module):
 class ResidualActor(nn.Module):
     """Squashed Gaussian over the residual, in units of the residual limit. Starts at zero mean."""
 
-    def __init__(self, obs_dim, hidden=256):
+    def __init__(self, obs_dim, hidden=256, action_dim=ACTION_DIM):
         super().__init__()
         layers, d = [], obs_dim
         for _ in range(3):
             layers += [nn.Linear(d, hidden), nn.LayerNorm(hidden), nn.GELU()]
             d = hidden
-        self.net = nn.Sequential(*layers, nn.Linear(hidden, ACTION_DIM * 2))
+        self.net = nn.Sequential(*layers, nn.Linear(hidden, action_dim * 2))
         nn.init.zeros_(self.net[-1].weight)
         nn.init.zeros_(self.net[-1].bias)
         with torch.no_grad():
-            self.net[-1].bias[ACTION_DIM:] = -1.
+            self.net[-1].bias[action_dim:] = -1.
 
     def forward(self, obs, noise=None):
         """-> sample, log-probability, mean (all after tanh)."""
@@ -56,10 +56,10 @@ class TwinCritic(nn.Module):
     the residual limit; otherwise differences between residuals are hard to see in its input.
     """
 
-    def __init__(self, obs_dim, residual_limit, n=2, hidden=256):
+    def __init__(self, obs_dim, residual_limit, n=2, hidden=256, action_dim=ACTION_DIM):
         super().__init__()
         self.n, self.residual_limit = n, residual_limit
-        dims = [obs_dim + 2 * ACTION_DIM, hidden, hidden, hidden, 1]
+        dims = [obs_dim + 2 * action_dim, hidden, hidden, hidden, 1]
         uniform = lambda *shape, k: nn.Parameter(torch.empty(*shape).uniform_(-k, k))
         self.weight = nn.ParameterList([uniform(n, i, o, k=i ** -.5) for i, o in zip(dims[:-1], dims[1:])])
         self.bias = nn.ParameterList([uniform(n, 1, o, k=i ** -.5) for i, o in zip(dims[:-1], dims[1:])])

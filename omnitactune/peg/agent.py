@@ -7,7 +7,7 @@ import torch.nn.functional as F
 
 from .base_policy import ACTION_DIM, PROPRIO_DIM
 from .flow import FLOW_DIM
-from .networks import LATENT_DIM, MARKER_DIM, ResidualActor, TactileEncoder, TwinCritic
+from ..networks import LATENT_DIM, MARKER_DIM, ResidualActor, TactileEncoder, TwinCritic
 
 
 class ResidualAgent:

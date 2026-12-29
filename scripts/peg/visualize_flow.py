@@ -11,16 +11,16 @@ from matplotlib.lines import Line2D
 import numpy as np
 import torch
 
-from omnitactune.agent import ResidualAgent
-from omnitactune.base_policy import load_base
-from omnitactune.config import Config
-from omnitactune.flow import rings_to_axis
+from omnitactune.peg.agent import ResidualAgent
+from omnitactune.peg.base_policy import load_base
+from omnitactune.peg.config import Config
+from omnitactune.peg.flow import rings_to_axis
 from omnitactune.geometry import transform_points
-from omnitactune.rollout import Runner
+from omnitactune.peg.rollout import Runner
 
 p = argparse.ArgumentParser()
 p.add_argument('--policy', required=True)
-p.add_argument('--base', default='checkpoints/base.pt')
+p.add_argument('--base', default='checkpoints/peg/base.pt')
 p.add_argument('--out', default='flow.png')
 p.add_argument('--seed', type=int, default=90101)
 p.add_argument('--sim_seed', type=int, default=1000)

@@ -9,15 +9,15 @@ from omnitactune.env import InsertionEnv
 import numpy as np
 import torch
 
-from omnitactune.agent import ResidualAgent
-from omnitactune.base_policy import load_base
-from omnitactune.config import Config
+from omnitactune.peg.agent import ResidualAgent
+from omnitactune.peg.base_policy import load_base
+from omnitactune.peg.config import Config
 from omnitactune.replay import EpisodeBuffer
-from omnitactune.rollout import Runner, evaluate, summary
+from omnitactune.peg.rollout import Runner, evaluate, summary
 
 p = argparse.ArgumentParser()
-p.add_argument('--config', default='configs/mlp_30.yaml')
-p.add_argument('--base', default='checkpoints/base.pt')
+p.add_argument('--config', default='configs/peg/mlp_30.yaml')
+p.add_argument('--base', default='checkpoints/peg/base.pt')
 p.add_argument('--out', required=True)
 p.add_argument('--seed', type=int, default=0)
 p.add_argument('--steps', type=int, help='overrides the config, for short test runs')

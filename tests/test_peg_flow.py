@@ -1,4 +1,4 @@
-"""Checks of the flow reward. Needs only PyTorch:  python tests/test_flow.py"""
+"""Checks of the flow reward. Needs only PyTorch:  python tests/test_peg_flow.py"""
 import math
 import os
 import sys
@@ -6,7 +6,7 @@ import sys
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from omnitactune.flow import (HOVER, OFF_PATH_WEIGHT, L, N_APPROACH, PATH_NORM, REWARD_SCALE, FlowReward, peg_keypoints,  # noqa: E402
+from omnitactune.peg.flow import (HOVER, OFF_PATH_WEIGHT, L, N_APPROACH, PATH_NORM, REWARD_SCALE, FlowReward, peg_keypoints,  # noqa: E402
                               reference_trajectory, reward)
 from omnitactune.geometry import quat_from_angle_axis, quat_mul, transform_points  # noqa: E402
 

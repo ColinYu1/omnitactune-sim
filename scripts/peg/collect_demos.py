@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 p = argparse.ArgumentParser()
-p.add_argument('--out', default='data/demos.h5')
+p.add_argument('--out', default='data/peg/demos.h5')
 p.add_argument('--n', type=int, default=50, help='successful demonstrations to keep')
 p.add_argument('--envs', type=int, default=32)
 p.add_argument('--seed', type=int, default=10000)

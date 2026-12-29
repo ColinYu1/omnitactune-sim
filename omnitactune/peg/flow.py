@@ -13,7 +13,7 @@ progress reward) keeps the role it has in the paper.
 """
 import torch
 
-from .geometry import quat_from_angle_axis, quat_mul, quat_rotate, transform_points
+from ..geometry import quat_from_angle_axis, quat_mul, quat_rotate, transform_points
 
 # reference trajectory
 N_APPROACH, N_INSERT = 18, 12

@@ -13,7 +13,7 @@ import torch.nn.functional as F
 import torchvision
 from diffusers.schedulers.scheduling_ddim import DDIMScheduler
 
-from .geometry import matrix_to_rotvec, rot6d_to_matrix, rotvec_to_matrix
+from ..geometry import matrix_to_rotvec, rot6d_to_matrix, rotvec_to_matrix
 
 PROPRIO_DIM, ACTION_DIM, HORIZON = 11, 6, 16
 CAMERAS = ('wrist', 'front')

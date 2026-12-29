@@ -107,11 +107,12 @@ def set_seed(s):
 
 class InsertionEnv:
     """`seed` fixes what HydroShear randomises per robot when the simulator is created (joint damping and friction)."""
+    CAMERAS = CAMERAS
 
     def __init__(self, num_envs, cameras=True, tactile=True, max_steps=MAX_STEPS, image_size=256, seed=0):
         self.n, self.max_steps, self.tactile = num_envs, max_steps, tactile
         self.device = torch.device('cuda:0')
-        self.cfg = build_config(num_envs, cameras, tactile, image_size)
+        self.cfg = self.make_config(num_envs, cameras, tactile, image_size)
         set_seed(seed)
         work = enter_private_workdir()
         with initialize_config_dir(config_dir=f'{HYDROSHEAR_ROOT}/configs', version_base='1.1'):
@@ -128,6 +129,10 @@ class InsertionEnv:
         self.peg_length = self.env.plug_lengths.view(-1)[0].item()
         self.hole_depth = self.env.socket_heights.view(-1)[0].item()
         self.projection = None
+
+    def make_config(self, num_envs, cameras, tactile, image_size):
+        """Other tasks change the scene here."""
+        return build_config(num_envs, cameras, tactile, image_size)
 
     # ---- episodes --------------------------------------------------------
     def reset(self, seed=None):
@@ -219,7 +224,7 @@ class InsertionEnv:
         """{'wrist', 'front'}: uint8 (n, 3, H, W)."""
         im = self.env.get_camera_image_tensors_dict()
         self.env.gym.end_access_image_tensors(self.env.sim)
-        return {c: im[c].permute(0, 3, 1, 2) for c in CAMERAS}
+        return {c: im[c].permute(0, 3, 1, 2) for c in self.CAMERAS}
 
     def project(self, points):
         """World points (n, P, 3) -> (u, v, depth) in the front camera; u, v in [-1, 1], depth in metres."""

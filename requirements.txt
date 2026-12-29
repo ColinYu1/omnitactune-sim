@@ -4,3 +4,4 @@ huggingface-hub==0.23.4
 h5py
 matplotlib
 pyyaml
+trimesh        # only to write the charger assets

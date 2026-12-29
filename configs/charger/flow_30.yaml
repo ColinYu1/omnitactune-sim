@@ -1,0 +1,5 @@
+# residual on the flow policy, at most 30% of the action range per step (3 mm, 0.015 rad)
+base: flow
+residual_limit: 0.30
+bc_weight: 0.1
+bc_weight_end: 0.01

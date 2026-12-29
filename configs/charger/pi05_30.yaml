@@ -1,0 +1,5 @@
+# residual on the finetuned pi0.5, at most 30% of the action range per step
+base: pi05
+residual_limit: 0.30
+bc_weight: 0.1
+bc_weight_end: 0.01

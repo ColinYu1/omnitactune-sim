@@ -7,14 +7,14 @@ import _path  # noqa: F401
 from omnitactune.env import InsertionEnv, Teacher
 import torch
 
-from omnitactune.agent import ResidualAgent
-from omnitactune.base_policy import load_base
-from omnitactune.config import Config
-from omnitactune.rollout import Runner, evaluate, summary
+from omnitactune.peg.agent import ResidualAgent
+from omnitactune.peg.base_policy import load_base
+from omnitactune.peg.config import Config
+from omnitactune.peg.rollout import Runner, evaluate, summary
 
 p = argparse.ArgumentParser()
 p.add_argument('--policy', help='policy.pt written by train.py')
-p.add_argument('--base', default='checkpoints/base.pt')
+p.add_argument('--base', default='checkpoints/peg/base.pt')
 p.add_argument('--base_only', action='store_true')
 p.add_argument('--teacher', action='store_true')
 p.add_argument('--envs', type=int, default=50)
