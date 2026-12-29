@@ -12,16 +12,18 @@ flow is a few millimetres off; the charger touches down next to the slots and sl
 | Policy | Success | Time to success |
 |---|---|---|
 | Flow policy alone | 40% | 3.8 s |
+| Flow policy + residual, limit 0.15 (`flow_15.yaml`) | 75.8% (74.0–79.0) | 3.2 s |
 | Flow policy + residual, limit 0.30 (`flow_30.yaml`) | **85.2%** (80.0–89.5) | 3.2 s |
 | pi0.5 alone | 29% | 3.1 s |
 | pi0.5 + residual, limit 0.15 (`pi05_15.yaml`) | 76.8% (75.0–80.0) | 3.3 s |
 | pi0.5 + residual, limit 0.30 (`pi05_30.yaml`) | 83.0% (81.0–87.0) | 2.9 s |
 
-Mean over training seeds (five for the flow policy, three for pi0.5; range in brackets), last checkpoint after 150k environment steps, 200
+Mean over training seeds (five for `flow_30`, three for the others; range in brackets), last checkpoint after 150k environment steps, 200
 episodes per seed on start poses that were not used in training, 10 s per episode, no exploration noise.
 
 | Success per seed | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
+| `flow_15` | 74.0% | 74.5% | 79.0% | | |
 | `flow_30` | 80.0% | 89.5% | 84.0% | 86.0% | 86.5% |
 | `pi05_15` | 80.0% | 75.5% | 75.0% | | |
 | `pi05_30` | 81.0% | 87.0% | 81.0% | | |
@@ -98,7 +100,7 @@ The flows of all start poses used below are in the release (`flows.npz`), so tra
 ```bash
 URL=https://github.com/ColinYu1/omnitactune-sim/releases/download/v1.1
 wget -P data/charger $URL/flows.npz                                                          # 21 MB
-wget -P checkpoints/charger $URL/flow_policy.pt $URL/flow_30_seed{0,1,2,3,4}.pt              # 6 MB
+wget -P checkpoints/charger $URL/flow_policy.pt $URL/flow_15_seed{0,1,2}.pt $URL/flow_30_seed{0,1,2,3,4}.pt   # 9 MB
 python scripts/charger/evaluate.py --policy checkpoints/charger/flow_30_seed1.pt
 
 wget -P checkpoints/charger $URL/pi05.npz $URL/pi05_{15,30}_seed{0,1,2}.pt                   # 1.9 GB

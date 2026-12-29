@@ -44,7 +44,7 @@ The tactile residual raises the success rate by **45 to 72 points** over the fro
 | Task | Base policy | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 |
 |---|---|---|---|---|
 | [Peg insertion](omnitactune/peg/README.md) | diffusion policy | 19.6% | 80.7% (+61.1) | **91.4% (+71.8)** |
-| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40.0% | – | **85.2% (+45.2)** |
+| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40.0% | 75.8% (+35.8) | **85.2% (+45.2)** |
 | [Charger insertion](omnitactune/charger/README.md) | pi0.5 | 29.0% | 76.8% (+47.8) | **83.0% (+54.0)** |
 
 In brackets: gain in percentage points over the base policy alone.
@@ -52,11 +52,11 @@ In brackets: gain in percentage points over the base policy alone.
 | Time to success | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 |
 |---|---|---|---|
 | Peg, diffusion policy | 5.7 s | 4.2 s | **3.5 s** |
-| Charger, flow policy | 3.8 s | – | **3.2 s** |
+| Charger, flow policy | 3.8 s | **3.2 s** | **3.2 s** |
 | Charger, pi0.5 | 3.1 s | 3.3 s | **2.9 s** |
 
 All on start poses that were not used in training, 10 s per episode, last checkpoint after 150k environment steps. With residual: mean over
-three training seeds, five for the flow policy; 500 episodes per seed for the peg, 200 for the charger. The time counts successful episodes only.
+three training seeds, five for the flow policy with limit 0.30; 500 episodes per seed for the peg, 200 for the charger. The time counts successful episodes only.
 Results per seed are in the README of each task.
 
 ## Tasks
@@ -167,7 +167,7 @@ Demonstrations, base policies, the flow generator, pi0.5 and videos are covered 
 | Release | Content |
 |---|---|
 | [v1.0](https://github.com/ColinYu1/omnitactune-sim/releases/tag/v1.0) | peg: base policy, six residuals, 50 demonstrations |
-| [v1.1](https://github.com/ColinYu1/omnitactune-sim/releases/tag/v1.1) | charger: flow policy with five residuals, pi0.5 with six residuals, flow generator, generated flows, 50 demonstrations |
+| [v1.1](https://github.com/ColinYu1/omnitactune-sim/releases/tag/v1.1) | charger: flow policy with eight residuals, pi0.5 with six residuals, flow generator, generated flows, 50 demonstrations |
 
 ## Code
 
