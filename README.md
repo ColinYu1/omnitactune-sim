@@ -4,6 +4,24 @@
 
 [Kelin Yu](https://colinyu1.github.io/)\*, [Haode Zhang](https://haodezhang.github.io/)\*, [Harish Ravichandar](https://harishravichandar.com/), [Yunhai Han](https://y8han.github.io/), [Ruohan Gao](https://ruohangao.github.io/) (\* equal contribution). CoRL 2026.
 
+## Abstract
+
+Visual policies learned from human videos, teleoperation, and robot demonstrations offer scalable motion priors, but often fail in
+contact-rich manipulation, where success significantly depends on local force and contact geometry. Tactile sensing provides these
+complementary signals, yet tactile data remain costly to collect and hard to generalize across sensors, robots, and tasks. We introduce
+OmniTacTune, a policy-agnostic real-world RL pipeline that adapts tactile feedback to pretrained visual policies through residual
+correction. OmniTacTune uses a two-stage design: it first bootstraps tactile-aware learning from autonomous base-policy rollouts, then
+learns a lightweight tactile residual policy through online interaction. Extensive experiments show that OmniTacTune generalizes across
+diverse contact-rich tasks, visual base policies, and tactile representations. Across four real-world contact-rich tasks, it improves visual
+base policies from 5-40% success to 85-100% within 40-80 minutes, demonstrating an efficient path for adapting tactile feedback to scalable
+visual robot policies.
+
+## Simulation code
+
+**This repository is the simulation code of OmniTacTune.** It contains two contact-rich insertion tasks in the
+[HydroShear](https://github.com/MMintLab/hydroshear) tactile simulator (Isaac Gym), with everything from demonstrations to trained policies.
+The real-robot code is not included.
+
 | Peg insertion | Charger insertion |
 |---|---|
 | ![peg](assets/peg.gif) | ![charger](assets/charger.gif) |
@@ -11,14 +29,7 @@
 *Left in each video: the object flow to follow (yellow) and the path of the keypoints (blue). Right: the marker displacements of the two
 fingers and the terms of the flow reward.*
 
-**This repository is the simulation code of OmniTacTune.** It contains two contact-rich insertion tasks in the
-[HydroShear](https://github.com/MMintLab/hydroshear) tactile simulator (Isaac Gym), with everything from demonstrations to trained policies.
-The real-robot code is not included.
-
-## Overview
-
-Visual policies learned from demonstrations or videos bring an object to the right place, but often fail in the last millimetres, where
-contact decides and cameras see little. OmniTacTune keeps such a policy frozen and learns a small **tactile residual** on top of it with online RL:
+In short, OmniTacTune keeps a visual policy frozen and learns a small **tactile residual** on top of it:
 
 - **Policy-agnostic.** The residual only needs the actions of the base policy and the flow of the object, no hidden states. Here it runs on a
   diffusion policy, a flow policy and pi0.5.
@@ -28,14 +39,26 @@ contact decides and cameras see little. OmniTacTune keeps such a policy frozen a
 
 ## Results
 
-| Task | Base policy | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 |
-|---|---|---|---|---|
-| [Peg insertion](omnitactune/peg/README.md) | diffusion policy | 19.6% | 80.7% | **91.4%** |
-| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40% | – | **85.2%** |
-| [Charger insertion](omnitactune/charger/README.md) | pi0.5 | 29% | 76.8% | **83.0%** |
+The tactile residual raises the success rate by **45 to 72 points** over the frozen base policy (limit 0.30):
 
-Success rates on start poses that were not used in training, last checkpoint after 150k environment steps. With residual: mean over three training
-seeds, five for the flow policy; 500 episodes per seed for the peg, 200 for the charger. Results per seed are in the README of each task.
+| Task | Base policy | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 | Teacher |
+|---|---|---|---|---|---|
+| [Peg insertion](omnitactune/peg/README.md) | diffusion policy | 19.6% | 80.7% (+61.1) | **91.4% (+71.8)** | 99.6% |
+| [Charger insertion](omnitactune/charger/README.md) | flow policy | 40.0% | – | **85.2% (+45.2)** | – |
+| [Charger insertion](omnitactune/charger/README.md) | pi0.5 | 29.0% | 76.8% (+47.8) | **83.0% (+54.0)** | – |
+
+In brackets: gain in percentage points over the base policy alone. The teacher is HydroShear's policy that reads the simulator state and gives the
+peg demonstrations, an upper reference; the charger demonstrations are scripted, there is no teacher policy.
+
+| Time to success | Base policy alone | + residual, limit 0.15 | + residual, limit 0.30 | Teacher |
+|---|---|---|---|---|
+| Peg, diffusion policy | 5.7 s | 4.2 s | **3.5 s** | 2.0 s |
+| Charger, flow policy | 3.8 s | – | **3.2 s** | – |
+| Charger, pi0.5 | 3.1 s | 3.3 s | **2.9 s** | – |
+
+All on start poses that were not used in training, 10 s per episode, last checkpoint after 150k environment steps. With residual: mean over
+three training seeds, five for the flow policy; 500 episodes per seed for the peg, 200 for the charger. The time counts successful episodes only.
+Results per seed are in the README of each task.
 
 ## Tasks
 
