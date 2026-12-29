@@ -3,7 +3,7 @@
 OmniTacTune predicts the object flow with a video-conditioned generator and tracks the real object with a point
 tracker. In simulation both are replaced by geometry: the reference flow is an analytic trajectory of the peg, and
 the current keypoints come from the simulated peg pose. Everything after that (sub-goals, flow observation, dense
-progress reward) keeps the role it has in the paper.
+progress reward) keeps the role it has in the paper. Dense rewards from object flow go back to GenFlowRL (arXiv 2508.11049).
 
     reference trajectory     L = 30 peg poses = 18 (move above the hole and upright the peg) + 12 (straight down)
     keypoints                32 points on the peg surface (4 rings of 8), carried along the trajectory

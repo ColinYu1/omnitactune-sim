@@ -31,7 +31,8 @@ Mean of three training seeds (range in brackets), last checkpoint after 150k env
 *A successful episode. Top: the reference flow and the real peg. Middle: the flow observation. Bottom: the progress that is rewarded.*
 
 The idea of OmniTacTune's reward is that the desired motion of the *object* defines progress: the further the object has
-moved along its reference flow, the higher the reward, smoothly from 0 to 1. All of it is in
+moved along its reference flow, the higher the reward, smoothly from 0 to 1. Rewards from object flow were introduced in
+[GenFlowRL](https://colinyu1.github.io/genflowrl), which OmniTacTune builds on. All of it is in
 [`flow.py`](flow.py).
 
 **Step 1: reference flow** (`reference_trajectory`). On the real robot the flow comes from a video-conditioned generator.

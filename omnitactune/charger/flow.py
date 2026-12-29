@@ -1,4 +1,4 @@
-"""Object flow in the image plane and the reward computed from it, following OmniTacTune.
+"""Object flow in the image plane and the reward computed from it, following OmniTacTune and GenFlowRL (arXiv 2508.11049).
 
 Everything here uses 2D points only: 32 tracked points on the charger, (u, v) divided by the image size, and the flow that
 the generator predicted from the first image. No simulator state enters.

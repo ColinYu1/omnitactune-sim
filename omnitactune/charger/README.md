@@ -61,6 +61,7 @@ r = 0.2 · ( 0.5 · min(progress, 0.7) + 0.5 · align − 1 )        0 at the st
   the strip until seated. Without it all positions on the surface of the strip pay almost the same, although only one lets the prongs in.
 - The **cap** of 0.7 keeps resting on the strip well below being inserted.
 
+The reward builds on [GenFlowRL](https://colinyu1.github.io/genflowrl), which shapes rewards with generated object flow, and on OmniTacTune's sub-goals along it.
 Both terms use the generated flow and the tracked points only, no pose from the simulator.
 
 ### What differs from the paper
