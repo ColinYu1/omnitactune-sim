@@ -13,6 +13,7 @@ flow is a few millimetres off; the charger touches down next to the slots and sl
 |---|---|---|
 | Flow policy alone | 40% | 3.8 s |
 | Flow policy + residual, limit 0.30 (`flow_30.yaml`) | **85.2%** (80.0–89.5) | 3.2 s |
+| pi0.5 alone | 29% | 3.1 s |
 | pi0.5 + residual, limit 0.15 (`pi05_15.yaml`) | 76.8% (75.0–80.0) | 3.3 s |
 | pi0.5 + residual, limit 0.30 (`pi05_30.yaml`) | 83.0% (81.0–87.0) | 2.9 s |
 
